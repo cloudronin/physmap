@@ -1,7 +1,11 @@
 # Changelog
 
-## Unreleased — UQAIS, the uncertainty-quantification block
+## 0.2.6 — UQAIS, the uncertainty-quantification block
 
+- **The uqais runner, `physmap/uqais_runner.py`** (family `physmap-naca-entrance@1`, uqais
+  population contract). It draws seeded points in a declared operating envelope and records
+  whether the closure-validity check fires (W-SURR-05). Shipped in the wheel so uqais can
+  install physmap from PyPI; uqais still checks the file against its pinned SHA-256.
 - **`physmap uq`**, the minimal propagation in Roy and Oberkampf's accounting: aleatory input
   samples through the prediction, the epistemic terms kept on separate lines — held-out
   emulation error, the closure's validation metric inside its range or UNBOUNDED outside it
