@@ -71,7 +71,9 @@ def test_split_and_inputs_match_the_naca_vehicle():
     assert sorted(mine[key(r)] for r in test) == [r["row_id"] for r in v.reference("entrance")]
     by_id = {r["row_id"]: r for r in v.rows()}
     features = extract_features_batch([r.meta for r in train], list(spec.baseline_feature_names))
-    assert features.tolist() == v._features([by_id[mine[key(r)]] for r in train]).tolist()
+    # The vehicle takes numpy's log10 and the runner math.log10. They can differ in the last
+    # bit on some platforms (seen on Linux CI), so compare to 1e-12, not bit for bit.
+    assert features == pytest.approx(v._features([by_id[mine[key(r)]] for r in train]), rel=1e-12, abs=0)
 
 
 def test_receipts_regenerate_byte_for_byte(receipts):
