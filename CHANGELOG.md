@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.7 — UQAIS model error on a real trained surrogate
+
+- **The uqais validation runner, `physmap/uqais_validation.py`** (family `physmap-naca-gp@1`,
+  uqais validation contract). It trains the Gaussian-process surrogate
+  (`physmap.pipeline.surrogate.Surrogate`) on NACA TN-1451 Fig. 10 and predicts held-out rows in
+  two reference sets: the 45 entrance rows, and the 40 fully developed rows one (Re, Pr) group
+  at a time. One receipt per reference point, with the training row IDs, so uqais can measure
+  model error and check that no reference row trained the surrogate that predicts it.
+- The 85 public-domain Fig. 10 rows are written into the runner file, so the SHA-256 that uqais
+  pins covers them. `data/naca/` stays checkout-only; a test holds the two copies equal.
+- `run()` refuses a fit whose training set holds a reference row, or for leave-one-group-out
+  its group. A test puts one there on purpose.
+
 ## 0.2.6 — UQAIS, the uncertainty-quantification block
 
 - **The uqais runner, `physmap/uqais_runner.py`** (family `physmap-naca-entrance@1`, uqais
